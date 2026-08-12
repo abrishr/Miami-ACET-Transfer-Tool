@@ -14,6 +14,8 @@ Supports three BSET concentrations. Each community college can have a separate a
 
 ### Data folder layout
 
+`data/` is the **source of truth** for articulation agreements. The app reads the generated JSON only; maintainers do not upload documents through the UI.
+
 ```
 data/
   electromechanical-and-automation/
@@ -26,7 +28,14 @@ data/
     <college>.docx
 ```
 
-Place each college’s `.docx` in the matching concentration folder, then run `npm run parse`.
+### Updating articulation data
+
+1. Place each college’s `.docx` in the matching concentration folder under `data/`.
+2. Install Python dependencies: `pip install -r scripts/requirements.txt`
+3. Regenerate JSON: `npm run parse` (runs `scripts/parse_docx.py` → `public/data/articulation_data.json`)
+4. Commit the updated JSON (and `data/` if agreements are versioned in-repo)
+
+The parser preserves Miami credit hours when marked as `(n)`, emits warnings for missing catalog years, empty tables, duplicate college IDs, and exits non-zero when no colleges are parsed.
 
 ### Key Data Insights & Rules
 1. **Document Structure**:
@@ -39,7 +48,8 @@ Place each college’s `.docx` in the matching concentration folder, then run `n
 2. **Parsing & Equivalency Logic**:
    - Course codes support 3-digit (Miami) and 4-digit (many Ohio CC) numbers.
    - Miami courses ≥ 300, or cells marked `"Take from Miami"`, are **Miami Only**.
-   - Multiple / OR options are preserved as selectable alternatives.
+   - Multiple / OR options are preserved as selectable alternatives (`ccCourse.options`, Miami `alternatives`).
+   - Credit hours from `(n)` markers are stored on requirements for audit totals.
 
 ---
 
@@ -47,7 +57,7 @@ Place each college’s `.docx` in the matching concentration folder, then run `n
 
 ```bash
 npm install
-pip install python-docx
+pip install -r scripts/requirements.txt
 npm run parse
 npm run dev
 ```
@@ -77,3 +87,5 @@ npx serve out
 1. **Pathway Selection** — choose concentration, then community college
 2. **Course Selection** — check off completed mapped courses (Foundation / Core)
 3. **Degree Completion Report** — completed, can finish at CC, or must complete at Miami
+
+Pathway, completed courses, and step resume from `localStorage`. Optional shareable URLs use `?concentration=&college=&courses=` query params.

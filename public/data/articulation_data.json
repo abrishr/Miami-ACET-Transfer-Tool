@@ -169,12 +169,14 @@
                     {
                       "code": "CHM 141",
                       "title": "College Chemistry and",
-                      "level": 141
+                      "level": 141,
+                      "creditHours": 3
                     },
                     {
                       "code": "CHM 144",
                       "title": "College Chemistry Lab",
-                      "level": 144
+                      "level": 144,
+                      "creditHours": 2
                     }
                   ]
                 },
@@ -307,7 +309,8 @@
                 "miamiCourse": {
                   "code": "ENT 192",
                   "title": "Circuit Analysis I",
-                  "level": 192
+                  "level": 192,
+                  "creditHours": 3
                 },
                 "ccCourse": {
                   "code": "ELEC 113",
@@ -319,14 +322,16 @@
                 "raw": {
                   "miami": "ENT 192 Circuit Analysis I (3) [OET001 DC Circuits]",
                   "cc": "ELEC 113 Circuit Analysis I"
-                }
+                },
+                "creditHours": 3
               },
               {
                 "id": "core-5",
                 "miamiCourse": {
                   "code": "ENT 193",
                   "title": "Circuit Analysis II",
-                  "level": 193
+                  "level": 193,
+                  "creditHours": 3
                 },
                 "ccCourse": {
                   "code": "ELEC 213",
@@ -338,21 +343,24 @@
                 "raw": {
                   "miami": "ENT 193 Circuit Analysis II (3) [OET003 AC Circuits]",
                   "cc": "ELEC 213 Circuit Analysis II"
-                }
+                },
+                "creditHours": 3
               },
               {
                 "id": "core-6",
                 "miamiCourse": {
                   "code": "ENT 196",
                   "title": "Electronics",
-                  "level": 196
+                  "level": 196,
+                  "creditHours": 3
                 },
                 "ccCourse": null,
                 "isMiamiOnly": true,
                 "raw": {
                   "miami": "ENT 196 Electronics (3) [OET005 Electronics]",
                   "cc": ""
-                }
+                },
+                "creditHours": 3
               },
               {
                 "id": "core-7",
@@ -819,12 +827,14 @@
                     {
                       "code": "CHM 141",
                       "title": "College Chemistry and",
-                      "level": 141
+                      "level": 141,
+                      "creditHours": 3
                     },
                     {
                       "code": "CHM 144",
                       "title": "College Chemistry Lab",
-                      "level": 144
+                      "level": 144,
+                      "creditHours": 2
                     }
                   ]
                 },
@@ -1020,7 +1030,8 @@
                 "miamiCourse": {
                   "code": "ENT 192",
                   "title": "Circuit Analysis I",
-                  "level": 192
+                  "level": 192,
+                  "creditHours": 3
                 },
                 "ccCourse": {
                   "code": "EET 131",
@@ -1032,14 +1043,16 @@
                 "raw": {
                   "miami": "ENT 192 Circuit Analysis I (3) [OET001 DC Circuits]",
                   "cc": "EET 131 Circuit Analysis I"
-                }
+                },
+                "creditHours": 3
               },
               {
                 "id": "core-5",
                 "miamiCourse": {
                   "code": "ENT 193",
                   "title": "Circuit Analysis II",
-                  "level": 193
+                  "level": 193,
+                  "creditHours": 3
                 },
                 "ccCourse": {
                   "code": "EET 132",
@@ -1051,14 +1064,16 @@
                 "raw": {
                   "miami": "ENT 193 Circuit Analysis II (3) [OET003 AC Circuits]",
                   "cc": "EET 132 Circuit Analysis II"
-                }
+                },
+                "creditHours": 3
               },
               {
                 "id": "core-6",
                 "miamiCourse": {
                   "code": "ENT 196",
                   "title": "Electronics",
-                  "level": 196
+                  "level": 196,
+                  "creditHours": 3
                 },
                 "ccCourse": {
                   "code": "ESET 251",
@@ -1070,7 +1085,8 @@
                 "raw": {
                   "miami": "ENT 196 Electronics (3) [OET005 Electronics]",
                   "cc": "ESET 251 Electronics I"
-                }
+                },
+                "creditHours": 3
               },
               {
                 "id": "core-7",
@@ -1543,12 +1559,14 @@
                     {
                       "code": "CHM 141",
                       "title": "College Chemistry and",
-                      "level": 141
+                      "level": 141,
+                      "creditHours": 3
                     },
                     {
                       "code": "CHM 144",
                       "title": "College Chemistry Lab",
-                      "level": 144
+                      "level": 144,
+                      "creditHours": 2
                     }
                   ]
                 },
@@ -1691,7 +1709,8 @@
                 "miamiCourse": {
                   "code": "ENT 192",
                   "title": "Circuit Analysis I",
-                  "level": 192
+                  "level": 192,
+                  "creditHours": 3
                 },
                 "ccCourse": {
                   "code": "ENT 1450",
@@ -1703,35 +1722,40 @@
                 "raw": {
                   "miami": "ENT 192 Circuit Analysis I (3) [OET001 DC Circuits]",
                   "cc": "ENT 1450 Direct Current (DC) Circuits"
-                }
+                },
+                "creditHours": 3
               },
               {
                 "id": "core-5",
                 "miamiCourse": {
                   "code": "ENT 193",
                   "title": "Circuit Analysis II",
-                  "level": 193
+                  "level": 193,
+                  "creditHours": 3
                 },
                 "ccCourse": null,
                 "isMiamiOnly": true,
                 "raw": {
                   "miami": "ENT 193 Circuit Analysis II (3) [OET003 AC Circuits]",
                   "cc": ""
-                }
+                },
+                "creditHours": 3
               },
               {
                 "id": "core-6",
                 "miamiCourse": {
                   "code": "ENT 196",
                   "title": "Electronics",
-                  "level": 196
+                  "level": 196,
+                  "creditHours": 3
                 },
                 "ccCourse": null,
                 "isMiamiOnly": true,
                 "raw": {
                   "miami": "ENT 196 Electronics (3) [OET005 Electronics]",
                   "cc": ""
-                }
+                },
+                "creditHours": 3
               },
               {
                 "id": "core-7",
@@ -2209,12 +2233,14 @@
                     {
                       "code": "CHM 141",
                       "title": "College Chemistry and",
-                      "level": 141
+                      "level": 141,
+                      "creditHours": 3
                     },
                     {
                       "code": "CHM 144",
                       "title": "College Chemistry Lab",
-                      "level": 144
+                      "level": 144,
+                      "creditHours": 2
                     }
                   ]
                 },
@@ -2394,7 +2420,8 @@
                 "miamiCourse": {
                   "code": "ENT 192",
                   "title": "Circuit Analysis I",
-                  "level": 192
+                  "level": 192,
+                  "creditHours": 3
                 },
                 "ccCourse": {
                   "code": "EET 1105",
@@ -2406,14 +2433,16 @@
                 "raw": {
                   "miami": "ENT 192 Circuit Analysis I (3) [OET001 DC Circuits]",
                   "cc": "EET 1105 Basic DC Electronic Systems"
-                }
+                },
+                "creditHours": 3
               },
               {
                 "id": "core-5",
                 "miamiCourse": {
                   "code": "ENT 193",
                   "title": "Circuit Analysis II",
-                  "level": 193
+                  "level": 193,
+                  "creditHours": 3
                 },
                 "ccCourse": {
                   "code": "EET 1125",
@@ -2425,14 +2454,16 @@
                 "raw": {
                   "miami": "ENT 193 Circuit Analysis II (3) [OET003 AC Circuits]",
                   "cc": "EET 1125 Basic AC Electronic Systems"
-                }
+                },
+                "creditHours": 3
               },
               {
                 "id": "core-6",
                 "miamiCourse": {
                   "code": "ENT 196",
                   "title": "Electronics",
-                  "level": 196
+                  "level": 196,
+                  "creditHours": 3
                 },
                 "ccCourse": {
                   "code": "EET 1135",
@@ -2444,7 +2475,8 @@
                 "raw": {
                   "miami": "ENT 196 Electronics (3) [OET005 Electronics]",
                   "cc": "EET 1135 Electronic Switching and Amplifying Systems"
-                }
+                },
+                "creditHours": 3
               },
               {
                 "id": "core-7",
@@ -2905,12 +2937,14 @@
                     {
                       "code": "CHM 141",
                       "title": "College Chemistry and",
-                      "level": 141
+                      "level": 141,
+                      "creditHours": 3
                     },
                     {
                       "code": "CHM 144",
                       "title": "College Chemistry Lab",
-                      "level": 144
+                      "level": 144,
+                      "creditHours": 2
                     }
                   ]
                 },
@@ -3064,7 +3098,8 @@
                 "miamiCourse": {
                   "code": "ENT 192",
                   "title": "Circuit Analysis I",
-                  "level": 192
+                  "level": 192,
+                  "creditHours": 3
                 },
                 "ccCourse": {
                   "code": "ELT 110S",
@@ -3076,14 +3111,16 @@
                 "raw": {
                   "miami": "ENT 192 Circuit Analysis I (3) [OET001 DC Circuits]",
                   "cc": "ELT 110S Circuits I"
-                }
+                },
+                "creditHours": 3
               },
               {
                 "id": "core-5",
                 "miamiCourse": {
                   "code": "ENT 193",
                   "title": "Circuit Analysis II",
-                  "level": 193
+                  "level": 193,
+                  "creditHours": 3
                 },
                 "ccCourse": {
                   "code": "ELT 210S",
@@ -3095,14 +3132,16 @@
                 "raw": {
                   "miami": "ENT 193 Circuit Analysis II (3) [OET003 AC Circuits]",
                   "cc": "ELT 210S Circuits II"
-                }
+                },
+                "creditHours": 3
               },
               {
                 "id": "core-6",
                 "miamiCourse": {
                   "code": "ENT 196",
                   "title": "Electronics",
-                  "level": 196
+                  "level": 196,
+                  "creditHours": 3
                 },
                 "ccCourse": {
                   "code": "ELT 121S",
@@ -3114,7 +3153,8 @@
                 "raw": {
                   "miami": "ENT 196 Electronics (3) [OET005 Electronics]",
                   "cc": "ELT 121S Electronic Devices"
-                }
+                },
+                "creditHours": 3
               },
               {
                 "id": "core-7",
@@ -3601,12 +3641,14 @@
                     {
                       "code": "CHM 141",
                       "title": "College Chemistry and",
-                      "level": 141
+                      "level": 141,
+                      "creditHours": 3
                     },
                     {
                       "code": "CHM 144",
                       "title": "College Chemistry Lab",
-                      "level": 144
+                      "level": 144,
+                      "creditHours": 2
                     }
                   ]
                 },
@@ -3749,7 +3791,8 @@
                 "miamiCourse": {
                   "code": "ENT 192",
                   "title": "Circuit Analysis I",
-                  "level": 192
+                  "level": 192,
+                  "creditHours": 3
                 },
                 "ccCourse": {
                   "code": "EET 1500",
@@ -3761,14 +3804,16 @@
                 "raw": {
                   "miami": "ENT 192 Circuit Analysis I (3) [OET001 DC Circuits]",
                   "cc": "EET 1500 Circuit Analysis I"
-                }
+                },
+                "creditHours": 3
               },
               {
                 "id": "core-5",
                 "miamiCourse": {
                   "code": "ENT 193",
                   "title": "Circuit Analysis II",
-                  "level": 193
+                  "level": 193,
+                  "creditHours": 3
                 },
                 "ccCourse": {
                   "code": "EET 1550",
@@ -3780,14 +3825,16 @@
                 "raw": {
                   "miami": "ENT 193 Circuit Analysis II (3) [OET003 AC Circuits]",
                   "cc": "EET 1550 Circuit Analysis II"
-                }
+                },
+                "creditHours": 3
               },
               {
                 "id": "core-6",
                 "miamiCourse": {
                   "code": "ENT 196",
                   "title": "Electronics",
-                  "level": 196
+                  "level": 196,
+                  "creditHours": 3
                 },
                 "ccCourse": {
                   "code": "EET 2300",
@@ -3799,7 +3846,8 @@
                 "raw": {
                   "miami": "ENT 196 Electronics (3) [OET005 Electronics]",
                   "cc": "EET 2300 Analog Electronics"
-                }
+                },
+                "creditHours": 3
               },
               {
                 "id": "core-7",
@@ -4271,12 +4319,14 @@
                     {
                       "code": "CHM 141",
                       "title": "College Chemistry and",
-                      "level": 141
+                      "level": 141,
+                      "creditHours": 3
                     },
                     {
                       "code": "CHM 144",
                       "title": "College Chemistry Lab",
-                      "level": 144
+                      "level": 144,
+                      "creditHours": 2
                     }
                   ]
                 },
@@ -4446,7 +4496,8 @@
                 "miamiCourse": {
                   "code": "ENT 192",
                   "title": "Circuit Analysis I",
-                  "level": 192
+                  "level": 192,
+                  "creditHours": 3
                 },
                 "ccCourse": {
                   "code": "EET 121",
@@ -4458,14 +4509,16 @@
                 "raw": {
                   "miami": "ENT 192 Circuit Analysis I (3) [OET001 DC Circuits]",
                   "cc": "EET 121 DC Circuits"
-                }
+                },
+                "creditHours": 3
               },
               {
                 "id": "core-5",
                 "miamiCourse": {
                   "code": "ENT 193",
                   "title": "Circuit Analysis II",
-                  "level": 193
+                  "level": 193,
+                  "creditHours": 3
                 },
                 "ccCourse": {
                   "code": "EET 122",
@@ -4477,14 +4530,16 @@
                 "raw": {
                   "miami": "ENT 193 Circuit Analysis II (3) [OET003 AC Circuits]",
                   "cc": "EET 122 AC Circuits"
-                }
+                },
+                "creditHours": 3
               },
               {
                 "id": "core-6",
                 "miamiCourse": {
                   "code": "ENT 196",
                   "title": "Electronics",
-                  "level": 196
+                  "level": 196,
+                  "creditHours": 3
                 },
                 "ccCourse": {
                   "code": "EET 277",
@@ -4496,7 +4551,8 @@
                 "raw": {
                   "miami": "ENT 196 Electronics (3) [OET005 Electronics]",
                   "cc": "EET 277 Industrial Electronics"
-                }
+                },
+                "creditHours": 3
               },
               {
                 "id": "core-7",
@@ -4957,12 +5013,14 @@
                     {
                       "code": "CHM 141",
                       "title": "College Chemistry and",
-                      "level": 141
+                      "level": 141,
+                      "creditHours": 3
                     },
                     {
                       "code": "CHM 144",
                       "title": "College Chemistry Lab",
-                      "level": 144
+                      "level": 144,
+                      "creditHours": 2
                     }
                   ]
                 },
@@ -5105,7 +5163,8 @@
                 "miamiCourse": {
                   "code": "ENT 192",
                   "title": "Circuit Analysis I",
-                  "level": 192
+                  "level": 192,
+                  "creditHours": 3
                 },
                 "ccCourse": {
                   "code": "EET 1110",
@@ -5117,14 +5176,16 @@
                 "raw": {
                   "miami": "ENT 192 Circuit Analysis I (3) [OET001 DC Circuits]",
                   "cc": "EET 1110 Circuit Analysis I"
-                }
+                },
+                "creditHours": 3
               },
               {
                 "id": "core-5",
                 "miamiCourse": {
                   "code": "ENT 193",
                   "title": "Circuit Analysis II",
-                  "level": 193
+                  "level": 193,
+                  "creditHours": 3
                 },
                 "ccCourse": {
                   "code": "EET 1120",
@@ -5136,14 +5197,16 @@
                 "raw": {
                   "miami": "ENT 193 Circuit Analysis II (3) [OET003 AC Circuits]",
                   "cc": "EET 1120 Circuit Analysis II"
-                }
+                },
+                "creditHours": 3
               },
               {
                 "id": "core-6",
                 "miamiCourse": {
                   "code": "ENT 196",
                   "title": "Electronics",
-                  "level": 196
+                  "level": 196,
+                  "creditHours": 3
                 },
                 "ccCourse": {
                   "code": "EET 1130",
@@ -5155,7 +5218,8 @@
                 "raw": {
                   "miami": "ENT 196 Electronics (3) [OET005 Electronics]",
                   "cc": "EET 1130 Electronics"
-                }
+                },
+                "creditHours": 3
               },
               {
                 "id": "core-7",
@@ -5622,12 +5686,14 @@
                     {
                       "code": "CHM 141",
                       "title": "College Chemistry and",
-                      "level": 141
+                      "level": 141,
+                      "creditHours": 3
                     },
                     {
                       "code": "CHM 144",
                       "title": "College Chemistry Lab",
-                      "level": 144
+                      "level": 144,
+                      "creditHours": 2
                     }
                   ]
                 },
@@ -5786,7 +5852,8 @@
                 "miamiCourse": {
                   "code": "ENT 192",
                   "title": "Circuit Analysis I",
-                  "level": 192
+                  "level": 192,
+                  "creditHours": 3
                 },
                 "ccCourse": {
                   "code": "ETEM 1110",
@@ -5798,14 +5865,16 @@
                 "raw": {
                   "miami": "ENT 192 Circuit Analysis I (3) [OET001 DC Circuits]",
                   "cc": "ETEM 1110 Electrical (DC)"
-                }
+                },
+                "creditHours": 3
               },
               {
                 "id": "core-5",
                 "miamiCourse": {
                   "code": "ENT 193",
                   "title": "Circuit Analysis II",
-                  "level": 193
+                  "level": 193,
+                  "creditHours": 3
                 },
                 "ccCourse": {
                   "code": "ETEM 1111",
@@ -5817,14 +5886,16 @@
                 "raw": {
                   "miami": "ENT 193 Circuit Analysis II (3) [OET003 AC Circuits]",
                   "cc": "ETEM 1111 Electrical (AC)"
-                }
+                },
+                "creditHours": 3
               },
               {
                 "id": "core-6",
                 "miamiCourse": {
                   "code": "ENT 196",
                   "title": "Electronics",
-                  "level": 196
+                  "level": 196,
+                  "creditHours": 3
                 },
                 "ccCourse": {
                   "code": "ETEM 1216",
@@ -5836,7 +5907,8 @@
                 "raw": {
                   "miami": "ENT 196 Electronics (3) [OET005 Electronics]",
                   "cc": "ETEM 1216 Electronics"
-                }
+                },
+                "creditHours": 3
               },
               {
                 "id": "core-7",
@@ -6308,12 +6380,14 @@
                     {
                       "code": "CHM 141",
                       "title": "College Chemistry and",
-                      "level": 141
+                      "level": 141,
+                      "creditHours": 3
                     },
                     {
                       "code": "CHM 144",
                       "title": "College Chemistry Lab",
-                      "level": 144
+                      "level": 144,
+                      "creditHours": 2
                     }
                   ]
                 },
@@ -6482,7 +6556,8 @@
                 "miamiCourse": {
                   "code": "ENT 192",
                   "title": "Circuit Analysis I",
-                  "level": 192
+                  "level": 192,
+                  "creditHours": 3
                 },
                 "ccCourse": {
                   "code": "EET 1150",
@@ -6494,14 +6569,16 @@
                 "raw": {
                   "miami": "ENT 192 Circuit Analysis I (3) [OET001 DC Circuits]",
                   "cc": "EET 1150 D.C. Circuits"
-                }
+                },
+                "creditHours": 3
               },
               {
                 "id": "core-5",
                 "miamiCourse": {
                   "code": "ENT 193",
                   "title": "Circuit Analysis II",
-                  "level": 193
+                  "level": 193,
+                  "creditHours": 3
                 },
                 "ccCourse": {
                   "code": "EET 1155",
@@ -6513,14 +6590,16 @@
                 "raw": {
                   "miami": "ENT 193 Circuit Analysis II (3) [OET003 AC Circuits]",
                   "cc": "EET 1155 A.C. Circuits"
-                }
+                },
+                "creditHours": 3
               },
               {
                 "id": "core-6",
                 "miamiCourse": {
                   "code": "ENT 196",
                   "title": "Electronics",
-                  "level": 196
+                  "level": 196,
+                  "creditHours": 3
                 },
                 "ccCourse": {
                   "code": "EET 2201",
@@ -6532,7 +6611,8 @@
                 "raw": {
                   "miami": "ENT 196 Electronics (3) [OET005 Electronics]",
                   "cc": "EET 2201 Electronic Devices and Circuits"
-                }
+                },
+                "creditHours": 3
               },
               {
                 "id": "core-7",
@@ -7004,12 +7084,14 @@
                     {
                       "code": "CHM 141",
                       "title": "College Chemistry and",
-                      "level": 141
+                      "level": 141,
+                      "creditHours": 3
                     },
                     {
                       "code": "CHM 144",
                       "title": "College Chemistry Lab",
-                      "level": 144
+                      "level": 144,
+                      "creditHours": 2
                     }
                   ]
                 },
@@ -7183,7 +7265,8 @@
                 "miamiCourse": {
                   "code": "ENT 192",
                   "title": "Circuit Analysis I",
-                  "level": 192
+                  "level": 192,
+                  "creditHours": 3
                 },
                 "ccCourse": {
                   "code": "EENG 1105",
@@ -7195,14 +7278,16 @@
                 "raw": {
                   "miami": "ENT 192 Circuit Analysis I (3) [OET001 DC Circuits]",
                   "cc": "EENG 1105 DC Circuits and Devices"
-                }
+                },
+                "creditHours": 3
               },
               {
                 "id": "core-5",
                 "miamiCourse": {
                   "code": "ENT 193",
                   "title": "Circuit Analysis II",
-                  "level": 193
+                  "level": 193,
+                  "creditHours": 3
                 },
                 "ccCourse": {
                   "code": "EENG 1115",
@@ -7214,14 +7299,16 @@
                 "raw": {
                   "miami": "ENT 193 Circuit Analysis II (3) [OET003 AC Circuits]",
                   "cc": "EENG 1115 AC Circuits and Devices"
-                }
+                },
+                "creditHours": 3
               },
               {
                 "id": "core-6",
                 "miamiCourse": {
                   "code": "ENT 196",
                   "title": "Electronics",
-                  "level": 196
+                  "level": 196,
+                  "creditHours": 3
                 },
                 "ccCourse": {
                   "code": "EENG 2215",
@@ -7233,7 +7320,8 @@
                 "raw": {
                   "miami": "ENT 196 Electronics (3) [OET005 Electronics]",
                   "cc": "EENG 2215 Analog Circuits and Devices"
-                }
+                },
+                "creditHours": 3
               },
               {
                 "id": "core-7",
@@ -7705,12 +7793,14 @@
                     {
                       "code": "CHM 141",
                       "title": "College Chemistry and",
-                      "level": 141
+                      "level": 141,
+                      "creditHours": 3
                     },
                     {
                       "code": "CHM 144",
                       "title": "College Chemistry Lab",
-                      "level": 144
+                      "level": 144,
+                      "creditHours": 2
                     }
                   ]
                 },
@@ -7863,7 +7953,8 @@
                 "miamiCourse": {
                   "code": "ENT 192",
                   "title": "Circuit Analysis I",
-                  "level": 192
+                  "level": 192,
+                  "creditHours": 3
                 },
                 "ccCourse": {
                   "code": "EET 1050",
@@ -7875,14 +7966,16 @@
                 "raw": {
                   "miami": "ENT 192 Circuit Analysis I (3) [OET001 DC Circuits]",
                   "cc": "EET 1050 Electricity I"
-                }
+                },
+                "creditHours": 3
               },
               {
                 "id": "core-5",
                 "miamiCourse": {
                   "code": "ENT 193",
                   "title": "Circuit Analysis II",
-                  "level": 193
+                  "level": 193,
+                  "creditHours": 3
                 },
                 "ccCourse": {
                   "code": "EET 1710",
@@ -7894,14 +7987,16 @@
                 "raw": {
                   "miami": "ENT 193 Circuit Analysis II (3) [OET003 AC Circuits]",
                   "cc": "EET 1710 AC Circuits"
-                }
+                },
+                "creditHours": 3
               },
               {
                 "id": "core-6",
                 "miamiCourse": {
                   "code": "ENT 196",
                   "title": "Electronics",
-                  "level": 196
+                  "level": 196,
+                  "creditHours": 3
                 },
                 "ccCourse": {
                   "code": "EET 1360",
@@ -7913,7 +8008,8 @@
                 "raw": {
                   "miami": "ENT 196 Electronics (3) [OET005 Electronics]",
                   "cc": "EET 1360 Power Electronics"
-                }
+                },
+                "creditHours": 3
               },
               {
                 "id": "core-7",
@@ -8431,12 +8527,14 @@
                     {
                       "code": "CHM 141",
                       "title": "College Chemistry and",
-                      "level": 141
+                      "level": 141,
+                      "creditHours": 3
                     },
                     {
                       "code": "CHM 144",
                       "title": "College Chemistry Lab",
-                      "level": 144
+                      "level": 144,
+                      "creditHours": 2
                     }
                   ]
                 },
@@ -8579,7 +8677,8 @@
                 "miamiCourse": {
                   "code": "ENT 192",
                   "title": "Circuit Analysis I",
-                  "level": 192
+                  "level": 192,
+                  "creditHours": 3
                 },
                 "ccCourse": {
                   "code": "ELET 1110",
@@ -8591,14 +8690,16 @@
                 "raw": {
                   "miami": "ENT 192 Circuit Analysis I (3) [OET001 DC Circuits]",
                   "cc": "ELET 1110 DC Fundamentals"
-                }
+                },
+                "creditHours": 3
               },
               {
                 "id": "core-5",
                 "miamiCourse": {
                   "code": "ENT 193",
                   "title": "Circuit Analysis II",
-                  "level": 193
+                  "level": 193,
+                  "creditHours": 3
                 },
                 "ccCourse": {
                   "code": "ELET 1130",
@@ -8610,14 +8711,16 @@
                 "raw": {
                   "miami": "ENT 193 Circuit Analysis II (3) [OET003 AC Circuits]",
                   "cc": "ELET 1130 AC Fundamentals"
-                }
+                },
+                "creditHours": 3
               },
               {
                 "id": "core-6",
                 "miamiCourse": {
                   "code": "ENT 196",
                   "title": "Electronics",
-                  "level": 196
+                  "level": 196,
+                  "creditHours": 3
                 },
                 "ccCourse": {
                   "code": "ELET 2210 or INDT 1310",
@@ -8640,7 +8743,8 @@
                 "raw": {
                   "miami": "ENT 196 Electronics (3) [OET005 Electronics]",
                   "cc": "ELET 2210 Electronics or INDT 1310 Basic Electricity"
-                }
+                },
+                "creditHours": 3
               },
               {
                 "id": "core-7",
@@ -9120,12 +9224,14 @@
                     {
                       "code": "CHM 141",
                       "title": "College Chemistry and",
-                      "level": 141
+                      "level": 141,
+                      "creditHours": 3
                     },
                     {
                       "code": "CHM 144",
                       "title": "College Chemistry Lab",
-                      "level": 144
+                      "level": 144,
+                      "creditHours": 2
                     }
                   ]
                 },
@@ -9295,7 +9401,8 @@
                 "miamiCourse": {
                   "code": "ENT 192",
                   "title": "Circuit Analysis I",
-                  "level": 192
+                  "level": 192,
+                  "creditHours": 3
                 },
                 "ccCourse": {
                   "code": "EEET 1110",
@@ -9307,14 +9414,16 @@
                 "raw": {
                   "miami": "ENT 192 Circuit Analysis I (3) [OET001 DC Circuits]",
                   "cc": "EEET 1110 DC Circuit Analysis"
-                }
+                },
+                "creditHours": 3
               },
               {
                 "id": "core-5",
                 "miamiCourse": {
                   "code": "ENT 193",
                   "title": "Circuit Analysis II",
-                  "level": 193
+                  "level": 193,
+                  "creditHours": 3
                 },
                 "ccCourse": {
                   "code": "EEET 1230",
@@ -9326,14 +9435,16 @@
                 "raw": {
                   "miami": "ENT 193 Circuit Analysis II (3) [OET003 AC Circuits]",
                   "cc": "EEET 1230 AC Circuit Analysis"
-                }
+                },
+                "creditHours": 3
               },
               {
                 "id": "core-6",
                 "miamiCourse": {
                   "code": "ENT 196",
                   "title": "Electronics",
-                  "level": 196
+                  "level": 196,
+                  "creditHours": 3
                 },
                 "ccCourse": {
                   "code": "EEET 1130",
@@ -9345,7 +9456,8 @@
                 "raw": {
                   "miami": "ENT 196 Electronics (3) [OET005 Electronics]",
                   "cc": "EEET 1130 Electronic Devices"
-                }
+                },
+                "creditHours": 3
               },
               {
                 "id": "core-7",

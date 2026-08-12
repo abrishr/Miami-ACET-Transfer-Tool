@@ -3,6 +3,8 @@ export interface CourseRef {
   title: string;
   level?: number;
   isOtm?: boolean;
+  /** Credit hours when present in the articulation document. */
+  creditHours?: number;
   alternatives?: CourseRef[] | null;
   options?: CourseRef[] | null;
 }
@@ -12,6 +14,11 @@ export interface RequirementRow {
   miamiCourse: CourseRef;
   ccCourse: CourseRef | null;
   isMiamiOnly: boolean;
+  /**
+   * Miami-side requirement credit hours (preferred for audit totals).
+   * Optional for legacy JSON that predates credit parsing.
+   */
+  creditHours?: number;
   raw?: { miami: string; cc: string };
 }
 
@@ -57,4 +64,12 @@ export interface DegreeAudit {
   total: number;
   completedCount: number;
   progressPercent: number;
+  /** Sum of requirement credits (falls back to 1 per row when hours missing). */
+  completedCredits: number;
+  remainingCcCredits: number;
+  remainingMiamiCredits: number;
+  totalCredits: number;
+  /** True when at least one row has explicit creditHours from the parser. */
+  hasCreditData: boolean;
+  creditProgressPercent: number;
 }

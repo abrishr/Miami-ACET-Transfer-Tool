@@ -100,3 +100,34 @@
     @apply font-sans;
   }
 }
+
+@media print {
+  body {
+    background: white !important;
+    color: black !important;
+  }
+
+  .print\:hidden,
+  header,
+  nav[aria-label="Progress"],
+  .sticky {
+    display: none !important;
+  }
+
+  .report-root {
+    border: none !important;
+    box-shadow: none !important;
+    background: white !important;
+    color: black !important;
+  }
+
+  .report-root * {
+    color: black !important;
+    border-color: #ccc !important;
+  }
+
+  .report-section {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+}

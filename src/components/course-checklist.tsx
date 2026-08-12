@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useMemo, useState } from "react";
 
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -13,11 +13,11 @@ import {
   CardTitle,
 } from "@/components/ui/card";
 import { Progress } from "@/components/ui/progress";
-import { computeDegreeAudit } from "@/lib/articulation";
+import { computeDegreeAudit, rowCreditHours, rowHasExplicitCredits } from "@/lib/articulation";
 import { cn } from "@/lib/utils";
 import { useTransferStore } from "@/store/transfer-store";
 import type { RequirementRow } from "@/types/articulation";
-import { BookOpen, Wrench } from "lucide-react";
+import { BookOpen, Search, Wrench } from "lucide-react";
 
 type CourseTable = "foundation" | "core";
 
@@ -30,6 +30,9 @@ function CourseRow({
   checked: boolean;
   onToggle: (id: string, next: boolean) => void;
 }) {
+  const hours = rowHasExplicitCredits(row) ? rowCreditHours(row) : null;
+  const options = row.ccCourse?.options?.filter(Boolean) ?? [];
+
   return (
     <label
       htmlFor={row.id}
@@ -54,6 +57,14 @@ function CourseRow({
           <span className="text-muted-foreground text-sm">
             {row.miamiCourse.title}
           </span>
+          {hours != null && (
+            <Badge
+              variant="outline"
+              className="border-border text-muted-foreground"
+            >
+              {hours} cr
+            </Badge>
+          )}
           {row.isMiamiOnly && (
             <Badge className="border border-red-500/40 bg-red-500/10 text-red-300">
               Miami Only
@@ -93,6 +104,20 @@ function CourseRow({
             <span className="text-muted-foreground italic">Take from Miami</span>
           )}
         </p>
+        {options.length > 0 && (
+          <div className="flex flex-wrap items-center gap-1.5 pt-0.5">
+            <span className="text-muted-foreground text-xs">Any of:</span>
+            {options.map((opt) => (
+              <Badge
+                key={opt.code}
+                variant="outline"
+                className="border-primary/30 bg-primary/5 font-mono text-[11px] text-primary"
+              >
+                {opt.code}
+              </Badge>
+            ))}
+          </div>
+        )}
         {row.miamiCourse.alternatives?.length ? (
           <p className="text-muted-foreground text-xs">
             Miami alternatives:{" "}
@@ -106,79 +131,107 @@ function CourseRow({
   );
 }
 
-function CourseList({ rows }: { rows: RequirementRow[] }) {
-  const completedCourseIds = useTransferStore((s) => s.completedCourseIds);
-  const setCourseCompleted = useTransferStore((s) => s.setCourseCompleted);
-
-  if (!rows.length) {
-    return (
-      <p className="text-muted-foreground text-sm">No courses in this section.</p>
-    );
-  }
-
-  return (
-    <div className="space-y-2">
-      {rows.map((row) => (
-        <CourseRow
-          key={row.id}
-          row={row}
-          checked={completedCourseIds.has(row.id)}
-          onToggle={setCourseCompleted}
-        />
-      ))}
-    </div>
-  );
+function matchesSearch(row: RequirementRow, query: string): boolean {
+  if (!query) return true;
+  const q = query.toLowerCase();
+  const haystack = [
+    row.miamiCourse.code,
+    row.miamiCourse.title,
+    ...(row.miamiCourse.alternatives?.flatMap((a) => [a.code, a.title]) ?? []),
+    row.ccCourse?.code,
+    row.ccCourse?.title,
+    ...(row.ccCourse?.options?.flatMap((o) => [o.code, o.title]) ?? []),
+  ]
+    .filter(Boolean)
+    .join(" ")
+    .toLowerCase();
+  return haystack.includes(q);
 }
 
 export function CourseChecklist() {
   const [activeTable, setActiveTable] = useState<CourseTable>("foundation");
+  const [search, setSearch] = useState("");
+  const [incompleteOnly, setIncompleteOnly] = useState(false);
+
   const college = useTransferStore((s) => s.getSelectedCollege());
   const completedCourseIds = useTransferStore((s) => s.completedCourseIds);
+  const setCourseCompleted = useTransferStore((s) => s.setCourseCompleted);
+  const setCoursesCompleted = useTransferStore((s) => s.setCoursesCompleted);
   const audit = computeDegreeAudit(college, completedCourseIds);
   const setStep = useTransferStore((s) => s.setStep);
   const resetSelections = useTransferStore((s) => s.resetSelections);
 
+  const foundation = college?.tables.foundationRequirements;
+  const core = college?.tables.engineeringTechCore;
+
+  const visibleRows = useMemo(() => {
+    const source =
+      activeTable === "foundation" ? (foundation ?? []) : (core ?? []);
+    return source.filter((row) => {
+      if (incompleteOnly && completedCourseIds.has(row.id)) return false;
+      return matchesSearch(row, search.trim());
+    });
+  }, [
+    activeTable,
+    foundation,
+    core,
+    incompleteOnly,
+    completedCourseIds,
+    search,
+  ]);
+
   if (!college) {
     return (
-      <Card>
-        <CardHeader>
-          <CardTitle>Course Selection</CardTitle>
-          <CardDescription>Select a college first.</CardDescription>
-        </CardHeader>
-      </Card>
+      <div className="rounded-xl border border-dashed border-border bg-card/50 px-5 py-10 text-center">
+        <h2 className="font-heading text-xl font-semibold text-white">
+          Select a pathway first
+        </h2>
+        <p className="text-muted-foreground mx-auto mt-2 max-w-md text-sm">
+          Choose a concentration and community college on the Pathway step.
+        </p>
+        <Button className="mt-4" variant="outline" onClick={() => setStep(1)}>
+          Back to pathway
+        </Button>
+      </div>
     );
   }
 
-  const foundation = college.tables.foundationRequirements;
-  const core = college.tables.engineeringTechCore;
-  const foundationDone = foundation.filter((r) =>
+  const foundationRows = college.tables.foundationRequirements;
+  const coreRows = college.tables.engineeringTechCore;
+
+  const foundationDone = foundationRows.filter((r) =>
     completedCourseIds.has(r.id)
   ).length;
-  const coreDone = core.filter((r) => completedCourseIds.has(r.id)).length;
+  const coreDone = coreRows.filter((r) =>
+    completedCourseIds.has(r.id)
+  ).length;
 
   const sections = [
     {
       id: "foundation" as const,
       label: "Foundation Requirements",
       description: "General education & math/science foundations",
-      count: foundation.length,
+      count: foundationRows.length,
       done: foundationDone,
       icon: BookOpen,
     },
     {
       id: "core" as const,
-      label: "Engineering Technology Core Courses",
+      label: "Engineering Technology Core",
       description: "ENT major & technical coursework",
-      count: core.length,
+      count: coreRows.length,
       done: coreDone,
       icon: Wrench,
     },
   ];
 
   const active = sections.find((s) => s.id === activeTable)!;
+  const allVisibleSelected =
+    visibleRows.length > 0 &&
+    visibleRows.every((r) => completedCourseIds.has(r.id));
 
   return (
-    <Card className="border-border/80 ring-border/40">
+    <Card className="border-border/80 ring-border/40 print:hidden">
       <CardHeader className="border-b border-border pb-4">
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div>
@@ -196,24 +249,58 @@ export function CourseChecklist() {
           </Button>
         </div>
         <div className="space-y-2 pt-3">
-          <div className="flex justify-between text-sm">
+          <div className="flex flex-col gap-1 text-sm sm:flex-row sm:justify-between">
             <span className="text-muted-foreground">
-              {audit.completedCount} of {audit.total} requirements selected
+              {audit.completedCount} of {audit.total} requirements
+              {audit.hasCreditData && (
+                <>
+                  {" "}
+                  · {audit.completedCredits} of {audit.totalCredits} credits
+                </>
+              )}
             </span>
             <span className="font-semibold text-primary">
-              {audit.progressPercent}%
+              {audit.hasCreditData
+                ? `${audit.creditProgressPercent}% credits`
+                : `${audit.progressPercent}%`}
             </span>
           </div>
-          <Progress value={audit.progressPercent} />
+          <Progress
+            value={
+              audit.hasCreditData
+                ? audit.creditProgressPercent
+                : audit.progressPercent
+            }
+          />
         </div>
       </CardHeader>
       <CardContent className="space-y-6 pt-2">
+        <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
+          <div className="relative min-w-0 flex-1">
+            <Search className="text-muted-foreground pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2" />
+            <input
+              type="search"
+              value={search}
+              onChange={(e) => setSearch(e.target.value)}
+              placeholder="Search Miami or CC code / title…"
+              className="border-border bg-[#0d1117] placeholder:text-muted-foreground focus-visible:ring-ring h-10 w-full rounded-lg border pr-3 pl-9 text-sm text-white outline-none focus-visible:ring-2"
+            />
+          </div>
+          <label className="text-muted-foreground flex cursor-pointer items-center gap-2 text-sm">
+            <Checkbox
+              checked={incompleteOnly}
+              onCheckedChange={(v) => setIncompleteOnly(v === true)}
+            />
+            Show incomplete only
+          </label>
+        </div>
+
         <div className="flex flex-col gap-4 md:flex-row md:gap-6">
           <aside
             aria-label="Requirement sections"
-            className="flex shrink-0 flex-col gap-2 rounded-xl border border-border bg-[#0d1117] p-2 md:w-72"
+            className="flex shrink-0 flex-row gap-2 overflow-x-auto rounded-xl border border-border bg-[#0d1117] p-2 md:w-72 md:flex-col md:overflow-visible"
           >
-            <p className="text-muted-foreground px-2 pt-1 text-xs font-semibold tracking-wide uppercase">
+            <p className="text-muted-foreground hidden px-2 pt-1 text-xs font-semibold tracking-wide uppercase md:block">
               Sections
             </p>
             {sections.map((section) => {
@@ -225,7 +312,7 @@ export function CourseChecklist() {
                   type="button"
                   onClick={() => setActiveTable(section.id)}
                   className={cn(
-                    "flex w-full items-start gap-3 rounded-lg px-3 py-3 text-left transition-colors",
+                    "flex min-w-[12rem] flex-1 items-start gap-3 rounded-lg px-3 py-3 text-left transition-colors md:min-w-0 md:flex-none md:w-full",
                     isActive
                       ? "bg-accent text-white ring-1 ring-primary/40"
                       : "text-muted-foreground hover:bg-accent/50 hover:text-foreground"
@@ -257,7 +344,7 @@ export function CourseChecklist() {
                         {section.done}/{section.count}
                       </Badge>
                     </span>
-                    <span className="text-muted-foreground mt-1 block text-xs leading-snug">
+                    <span className="text-muted-foreground mt-1 hidden text-xs leading-snug md:block">
                       {section.description}
                     </span>
                   </span>
@@ -268,17 +355,47 @@ export function CourseChecklist() {
 
           <div className="min-w-0 flex-1 space-y-3">
             <div className="flex flex-wrap items-end justify-between gap-2 border-b border-border pb-3">
-              <h3 className="font-heading text-xl font-semibold tracking-tight text-white">
-                {active.label}
-              </h3>
-              <p className="text-muted-foreground text-sm">
-                <span className="font-semibold text-success">{active.done}</span> of{" "}
-                {active.count} checked
-              </p>
+              <div>
+                <h3 className="font-heading text-xl font-semibold tracking-tight text-white">
+                  {active.label}
+                </h3>
+                <p className="text-muted-foreground text-sm">
+                  <span className="font-semibold text-success">{active.done}</span>{" "}
+                  of {active.count} checked
+                </p>
+              </div>
+              <Button
+                type="button"
+                variant="outline"
+                size="sm"
+                disabled={visibleRows.length === 0}
+                onClick={() =>
+                  setCoursesCompleted(
+                    visibleRows.map((r) => r.id),
+                    !allVisibleSelected
+                  )
+                }
+              >
+                {allVisibleSelected ? "Clear visible" : "Select all visible"}
+              </Button>
             </div>
-            <CourseList
-              rows={activeTable === "foundation" ? foundation : core}
-            />
+
+            {visibleRows.length === 0 ? (
+              <p className="text-muted-foreground rounded-lg border border-dashed border-border/80 px-3 py-6 text-center text-sm">
+                No courses match your filters.
+              </p>
+            ) : (
+              <div className="space-y-2">
+                {visibleRows.map((row) => (
+                  <CourseRow
+                    key={row.id}
+                    row={row}
+                    checked={completedCourseIds.has(row.id)}
+                    onToggle={setCourseCompleted}
+                  />
+                ))}
+              </div>
+            )}
           </div>
         </div>
 
